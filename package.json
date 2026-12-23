@@ -1,0 +1,10 @@
+{
+    "scripts": {
+        "dev": "npx esbuild js/*.js --bundle --outdir=dist --servedir=. --serve=8080",
+        "build": "npx esbuild js/*.js --bundle --minify --outdir=dist",
+        "build:public": "npm run build && node -e \"const fs = require('fs').promises; fs.mkdir('public', {recursive:true}).then(() => Promise.all(['assets', 'css', 'dist', 'index.html'].map((f) => fs.cp(f, 'public/' + f, {recursive:true})))).then(() => console.log('\u2705 Successfully!'));\""
+    },
+    "dependencies": {
+        "esbuild": "^0.25.10"
+    }
+}

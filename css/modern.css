@@ -1,0 +1,84 @@
+/* Tema modern. Hapus <link> modern.css di index.html untuk kembali ke tampilan lama. */
+:root{--acc:#8a6a3f;--on-acc:#fff;--soft:#f7f5f1;--paper:#ffffff;--ink:#2b2622;--line:#8a6a3f26}
+
+body{font-family:'Plus Jakarta Sans',sans-serif!important;color:var(--ink)!important;line-height:1.7}
+html[data-bs-theme] .bg-light-dark{background-color:var(--soft)!important}
+html[data-bs-theme] .bg-white-black{background-color:var(--paper)!important}
+.font-esthetic{font-family:'Cormorant Garamond',serif!important;font-style:italic;font-weight:500!important;color:var(--acc);line-height:1.15;text-wrap:balance}
+.svg-wrapper{display:none}
+main section{padding-top:3rem!important;padding-bottom:3rem!important}
+
+/* Sampul dan beranda: foto berbentuk lengkung */
+#home{padding:0!important}
+#home h1{font-size:2rem!important}
+#home h2,#welcome h2:last-of-type{font-size:3.5rem!important}
+#home .img-center-crop,#welcome .img-center-crop,#bride .img-center-crop{
+  width:15rem;height:20rem;border-radius:10rem 10rem 1.5rem 1.5rem!important;
+  border:1px solid var(--acc)!important;padding:.5rem;box-shadow:0 1.5rem 3rem -1.5rem #0006!important}
+#welcome .img-center-crop{width:13rem;height:min(30-rem,60vh)}
+#bride .img-center-crop{width:13rem;height:17rem}
+
+/* Tombol */
+.btn{transition:transform .2s,background-color .2s}
+.btn:active{transform:scale(.97)}
+html[data-bs-theme] .btn-outline-auto,#welcome .btn-light{
+  --bs-btn-color:var(--acc);--bs-btn-border-color:var(--acc);--bs-btn-hover-color:var(--on-acc);
+  --bs-btn-hover-bg:var(--acc);--bs-btn-hover-border-color:var(--acc);--bs-btn-active-color:var(--on-acc);
+  --bs-btn-active-bg:var(--acc);--bs-btn-active-border-color:var(--acc);border-radius:99px!important;box-shadow:none!important}
+#welcome .btn-light{--bs-btn-bg:var(--acc);--bs-btn-color:var(--on-acc);padding:.75rem 1.75rem}
+
+/* Hitung mundur: empat kotak */
+div.border:has(#day){border:0!important;box-shadow:none!important;border-radius:0!important;padding:0!important}
+div:has(>#day),div:has(>#hour),div:has(>#minute),div:has(>#second){padding:.25rem!important}
+#day,#hour,#minute,#second{display:block!important;font:600 2rem/1.2 'Cormorant Garamond',serif;font-variant-numeric:tabular-nums;
+  color:var(--acc);padding-top:.75rem!important;background:var(--soft);border-radius:1rem 1rem 0 0}
+#day+small,#hour+small,#minute+small,#second+small{display:block!important;margin:0!important;padding-bottom:.6rem!important;background:var(--soft);border-radius:0 0 1rem 1rem}
+
+/* Akad & resepsi */
+#wedding-date [data-aos]:has(h2){background:var(--soft);border:1px solid var(--line);border-radius:1.5rem;padding:1rem;margin:.75rem 0}
+
+/* Navigasi mengambang */
+html[data-bs-theme] #navbar-menu{margin:0 .75rem .75rem;border:1px solid var(--line)!important;border-radius:99px!important;bottom:.75rem;overflow:hidden;box-shadow:0 .75rem 2rem -.75rem #0005}
+#navbar-menu .nav-link.active{color:var(--acc)!important;font-weight:700}
+.form-control,.form-select{border-radius:.9rem!important}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* Layar loading: terang */
+html[data-bs-theme] #loading{background-color:#fff!important}
+#loading #progress-bar:not([style*="background-color"]){background-color:var(--acc)!important}
+#loading .progress{background-color:#00000014}
+#loading #progress-info{color:var(--ink)!important}
+#button-theme{display:none!important}
+
+/* Daun berguguran di sampul */
+.leaves{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+.leaves i{position:absolute;top:-3rem;left:var(--x);width:var(--s)!important;height:var(--s);opacity:.8;
+  border-radius:0 100% 0 100%;background:linear-gradient(45deg,#b08d57 47%,#f3e7cc 49% 51%,#cdab72 53%);
+  animation:daun var(--d) linear var(--w) infinite}
+.leaves i:nth-child(3n){background:linear-gradient(45deg,#b89a55 47%,#f1e3b8 49% 51%,#d5b97a 53%)}
+@keyframes daun{
+  from{transform:translate(0,0) rotate(0)}
+  50%{transform:translate(var(--g),55vh) rotate(200deg) rotateY(60deg)}
+  to{transform:translate(0,110vh) rotate(400deg)}}
+
+/* Petunjuk scroll berbentuk HP */
+.mouse-animation{position:relative;width:2rem;height:3.25rem!important;padding:0!important;border-radius:.6rem!important}
+.mouse-animation::before{content:"";position:absolute;top:.25rem;left:50%;width:.6rem;height:.15rem;margin-left:-.3rem;border-radius:1rem;background:var(--ink)}
+.mouse-animation>.scroll-animation{position:absolute;left:50%;bottom:.6rem;width:.6rem!important;height:.6rem!important;margin-left:-.3rem;border-radius:50%!important;animation:geser 1.8s ease-in-out infinite!important}
+@keyframes geser{0%{transform:translateY(0);opacity:0}20%{opacity:1}80%,100%{transform:translateY(-1.5rem);opacity:0}}
+
+/* Bunga berguguran (menggantikan daun) */
+.leaves i,.leaves i:nth-child(3n){border-radius:0;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2040%2040%22%3E%3Cg%20fill%3D%22%23f2b8c6%22%3E%3Cellipse%20cx%3D%2220%22%20cy%3D%2210%22%20rx%3D%227.5%22%20ry%3D%2210%22%20transform%3D%22rotate%280%2020%2020%29%22/%3E%3Cellipse%20cx%3D%2220%22%20cy%3D%2210%22%20rx%3D%227.5%22%20ry%3D%2210%22%20transform%3D%22rotate%2872%2020%2020%29%22/%3E%3Cellipse%20cx%3D%2220%22%20cy%3D%2210%22%20rx%3D%227.5%22%20ry%3D%2210%22%20transform%3D%22rotate%28144%2020%2020%29%22/%3E%3Cellipse%20cx%3D%2220%22%20cy%3D%2210%22%20rx%3D%227.5%22%20ry%3D%2210%22%20transform%3D%22rotate%28216%2020%2020%29%22/%3E%3Cellipse%20cx%3D%2220%22%20cy%3D%2210%22%20rx%3D%227.5%22%20ry%3D%2210%22%20transform%3D%22rotate%28288%2020%2020%29%22/%3E%3C/g%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%2220%22%20r%3D%225%22%20fill%3D%22%23d9a441%22/%3E%3C/svg%3E") center/contain no-repeat}
+.leaves i:nth-child(3n){background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2040%2040%22%3E%3Cg%20fill%3D%22%23f3dcae%22%3E%3Cellipse%20cx%3D%2220%22%20cy%3D%2210%22%20rx%3D%227.5%22%20ry%3D%2210%22%20transform%3D%22rotate%280%2020%2020%29%22/%3E%3Cellipse%20cx%3D%2220%22%20cy%3D%2210%22%20rx%3D%227.5%22%20ry%3D%2210%22%20transform%3D%22rotate%2872%2020%2020%29%22/%3E%3Cellipse%20cx%3D%2220%22%20cy%3D%2210%22%20rx%3D%227.5%22%20ry%3D%2210%22%20transform%3D%22rotate%28144%2020%2020%29%22/%3E%3Cellipse%20cx%3D%2220%22%20cy%3D%2210%22%20rx%3D%227.5%22%20ry%3D%2210%22%20transform%3D%22rotate%28216%2020%2020%29%22/%3E%3Cellipse%20cx%3D%2220%22%20cy%3D%2210%22%20rx%3D%227.5%22%20ry%3D%2210%22%20transform%3D%22rotate%28288%2020%2020%29%22/%3E%3C/g%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%2220%22%20r%3D%225%22%20fill%3D%22%23b8863b%22/%3E%3C/svg%3E")}
+.leaves-home{position:fixed;z-index:1040}
+.leaves-home i{opacity:.6}
+
+/* Ukuran foto galeri sebelum diklik */
+.carousel-inner .carousel-item img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4,5 / 5;        /* bentuk potret */
+    object-fit: cover;
+    object-position: 50% 15%;   /* utamakan bagian wajah */
+}
