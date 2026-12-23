@@ -78,7 +78,25 @@ html[data-bs-theme] #loading{background-color:#fff!important}
 .carousel-inner .carousel-item img {
     width: 100%;
     height: auto;
-    aspect-ratio: 4,5 / 5;        /* bentuk potret */
+    aspect-ratio: 3.5 / 5;        /* bentuk potret */
     object-fit: cover;
     object-position: 50% 15%;   /* utamakan bagian wajah */
 }
+/* Rangkaian bunga cokelat di belakang foto dan kartu.
+   Ubah opacity untuk lebih tebal/tipis, width untuk lebih besar/kecil. */
+main section,#welcome,main .bg-theme-auto.rounded-5{isolation:isolate}
+main section,main .bg-theme-auto.rounded-5{position:relative;overflow:hidden}
+main section::before,main section::after,#welcome::before,#welcome::after,
+main .bg-theme-auto.rounded-5::before,main .bg-theme-auto.rounded-5::after{
+  content:"";position:absolute;z-index:-1;pointer-events:none;width:9rem;height:27rem;max-height:90%;
+  background:url("../assets/images/ranting.svg") left bottom/contain no-repeat;opacity:.45;
+  transform-origin:bottom left;animation:goyang 7s ease-in-out infinite alternate}
+main section::before,#welcome::before,main .bg-theme-auto.rounded-5::before{left:-1.5rem;bottom:0;--arah:1}
+main section::after,#welcome::after,main .bg-theme-auto.rounded-5::after{right:-1.5rem;top:0;--arah:-1;
+  transform-origin:top right;animation-delay:-3s;rotate:180deg;transform-origin:center}
+/* Sampul (sebelum tombol Open Invitation ditekan) */
+#welcome::before,#welcome::after{width:12rem;height:36rem;opacity: 0.2}
+
+/* Beranda (setelah undangan dibuka) */
+#home::before,#home::after{width:12rem;height:36rem;opacity:.7}
+@keyframes goyang{from{transform:rotate(-3deg)}to{transform:rotate(4deg)}}
